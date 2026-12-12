@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dbwdtg2qsmuwy"]
+
+[ext_resource type="Script" uid="uid://boi17np2ufr27" path="res://Player_Movement.gd" id="1_2uwcf"]
+[ext_resource type="Texture2D" uid="uid://cqor5332imaqp" path="res://pixil-frame-0.png" id="1_nxxrv"]
+[ext_resource type="Texture2D" uid="uid://beofugaynx8l0" path="res://pixil-frame-0 (1).png" id="3_2uwcf"]
+[ext_resource type="Script" uid="uid://ml3scx6rtlqs" path="res://player.gd" id="3_t0tp6"]
+[ext_resource type="Script" uid="uid://dks63i73cv4c4" path="res://weapon.gd" id="4_ww3rf"]
+[ext_resource type="Texture2D" uid="uid://6n06bs4ixjmg" path="res://bullet.png" id="5_t0tp6"]
+[ext_resource type="Texture2D" uid="uid://b5uvgaehnp538" path="res://Enemy Frames/enemy.png" id="7_3e0ao"]
+[ext_resource type="Texture2D" uid="uid://c78i47qca712u" path="res://Enemy Frames/pixil-frame-1.png" id="8_q4pxk"]
+[ext_resource type="Texture2D" uid="uid://ce882gnf6ak4k" path="res://Enemy Frames/pixil-frame-2.png" id="9_14f5m"]
+[ext_resource type="Texture2D" uid="uid://d1mdedq2km0kd" path="res://Enemy Frames/pixil-frame-3.png" id="10_nul8a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7m01b"]
+size = Vector2(6.0000024, 19)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_311gj"]
+radius = 19.026299
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qm40g"]
+radius = 15.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qg7el"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_3e0ao")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_q4pxk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_14f5m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_nul8a")
+}],
+"loop": 0,
+"name": &"Break",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=896531392]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1553962930]
+script = ExtResource("1_2uwcf")
+
+[node name="Player" type="Sprite2D" parent="CharacterBody2D" unique_id=526615554]
+texture = ExtResource("1_nxxrv")
+script = ExtResource("3_t0tp6")
+
+[node name="WeaponChar" type="CharacterBody2D" parent="CharacterBody2D/Player" unique_id=2042751886]
+position = Vector2(65, 0)
+
+[node name="Weapon" type="Sprite2D" parent="CharacterBody2D/Player/WeaponChar" unique_id=1085107080 node_paths=PackedStringArray("Bullet1", "Weapon")]
+texture = ExtResource("3_2uwcf")
+script = ExtResource("4_ww3rf")
+Bullet1 = NodePath("Bullet")
+Weapon = NodePath("..")
+Spd = 500
+
+[node name="Bullet" type="CharacterBody2D" parent="CharacterBody2D/Player/WeaponChar/Weapon" unique_id=1011468401]
+
+[node name="Bullet" type="Sprite2D" parent="CharacterBody2D/Player/WeaponChar/Weapon/Bullet" unique_id=321152477]
+position = Vector2(19, -6)
+rotation = 1.5707964
+texture = ExtResource("5_t0tp6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Player/WeaponChar/Weapon/Bullet" unique_id=1815519478]
+position = Vector2(19.5, -6.000001)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_7m01b")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CharacterBody2D/Player/WeaponChar" unique_id=971151019]
+polygon = PackedVector2Array(-32, -10, -32, -10, 32, -10, 32, -2, -6, -2, -6, 3, -9, 10, -19, 14, -25, 15, -25, 20, -35, 20, -35, 7, -34, 7, -34, -5, -33, -5, -33, -10)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1253329233]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1165104638]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_311gj")
+
+[node name="Enemy2" type="CharacterBody2D" parent="." unique_id=354225499]
+position = Vector2(175, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy2" unique_id=538459419]
+position = Vector2(1, -1)
+shape = SubResource("CircleShape2D_qm40g")
+
+[node name="ensprite" type="AnimatedSprite2D" parent="Enemy2" unique_id=1400769255]
+sprite_frames = SubResource("SpriteFrames_qg7el")
+animation = &"Break"

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://docjmkimfumd"]
+
+[ext_resource type="Texture2D" uid="uid://beofugaynx8l0" path="res://pixil-frame-0 (1).png" id="1_87ex2"]
+[ext_resource type="Script" uid="uid://dxe7akkf166tp" path="res://weaponDrop.gd" id="2_sj68j"]
+[ext_resource type="Texture2D" uid="uid://6n06bs4ixjmg" path="res://bullet.png" id="3_kccmc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7m01b"]
+size = Vector2(6.0000024, 19)
+
+[node name="WepDrop" type="CharacterBody2D" unique_id=1197831213]
+
+[node name="Weapon" type="Sprite2D" parent="." unique_id=184624437 node_paths=PackedStringArray("Bullet1", "Weapon", "self_coll")]
+texture = ExtResource("1_87ex2")
+script = ExtResource("2_sj68j")
+Bullet1 = NodePath("Bullet")
+Weapon = NodePath("..")
+self_coll = NodePath("../CollisionPolygon2D")
+
+[node name="Bullet" type="CharacterBody2D" parent="Weapon" unique_id=1832080209]
+
+[node name="Bullet" type="Sprite2D" parent="Weapon/Bullet" unique_id=402848732]
+position = Vector2(19, -6)
+rotation = 1.5707964
+texture = ExtResource("3_kccmc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Weapon/Bullet" unique_id=1086727255]
+position = Vector2(19.5, -6.000001)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_7m01b")
+disabled = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2036333374]
+polygon = PackedVector2Array(-32, -10, -32, -10, 32, -10, 32, -2, -6, -2, -6, 3, -9, 10, -19, 14, -25, 15, -25, 20, -35, 20, -35, 7, -34, 7, -34, -5, -33, -5, -33, -10)

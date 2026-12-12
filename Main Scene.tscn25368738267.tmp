@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dbwdtg2qsmuwy"]
+
+[ext_resource type="Script" uid="uid://boi17np2ufr27" path="res://Player_Movement.gd" id="1_2uwcf"]
+[ext_resource type="Texture2D" uid="uid://cqor5332imaqp" path="res://pixil-frame-0.png" id="1_nxxrv"]
+[ext_resource type="Texture2D" uid="uid://beofugaynx8l0" path="res://pixil-frame-0 (1).png" id="3_2uwcf"]
+[ext_resource type="Script" uid="uid://ml3scx6rtlqs" path="res://player.gd" id="3_t0tp6"]
+[ext_resource type="Script" uid="uid://dks63i73cv4c4" path="res://weapon.gd" id="4_ww3rf"]
+[ext_resource type="Texture2D" uid="uid://6n06bs4ixjmg" path="res://bullet.png" id="5_t0tp6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7m01b"]
+
+[node name="Node2D" type="Node2D" unique_id=896531392]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1553962930]
+script = ExtResource("1_2uwcf")
+
+[node name="Player" type="Sprite2D" parent="CharacterBody2D" unique_id=526615554]
+texture = ExtResource("1_nxxrv")
+script = ExtResource("3_t0tp6")
+
+[node name="Weapon" type="Sprite2D" parent="CharacterBody2D/Player" unique_id=1085107080 node_paths=PackedStringArray("Bullet1")]
+position = Vector2(56, -2)
+texture = ExtResource("3_2uwcf")
+script = ExtResource("4_ww3rf")
+Bullet1 = NodePath("Bullet")
+
+[node name="Bullet2" type="Sprite2D" parent="CharacterBody2D/Player/Weapon" unique_id=1433258380]
+position = Vector2(-3, -6)
+rotation = 1.5707964
+texture = ExtResource("5_t0tp6")
+
+[node name="Bullet3" type="Sprite2D" parent="CharacterBody2D/Player/Weapon" unique_id=1987717976]
+position = Vector2(-22, -6)
+rotation = 1.5707964
+texture = ExtResource("5_t0tp6")
+
+[node name="Bullet" type="CharacterBody2D" parent="CharacterBody2D/Player/Weapon" unique_id=1011468401]
+
+[node name="Bullet" type="Sprite2D" parent="CharacterBody2D/Player/Weapon/Bullet" unique_id=321152477]
+position = Vector2(19, -6)
+rotation = 1.5707964
+texture = ExtResource("5_t0tp6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1965621812]
+position = Vector2(-1, 0)
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_7m01b")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1253329233]
+
+[node name="PixilFrame0" type="Sprite2D" parent="." unique_id=988982742]
+position = Vector2(-217, 4)
+texture = ExtResource("1_nxxrv")
